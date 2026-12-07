@@ -1,0 +1,38 @@
+name: build
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: 安装 build-tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y unzip zip android-sdk-build-tools
+
+      - name: 拉依赖
+        run: |
+          ./scripts/fetch-sdk.sh
+          ./scripts/fetch-deps.sh
+
+      - name: 构建
+        env:
+          BUILD_TOOLS: /usr/lib/android-sdk/build-tools/debian
+          DEST: dist
+        run: ./build.sh
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PermHub-apk
+          path: dist/*.apk
