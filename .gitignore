@@ -1,0 +1,19 @@
+# 构建产物
+build/
+dist/
+
+# 本地自举的 SDK / 依赖（脚本会自动下载）
+tools/
+libs/*.jar
+libs/*.aar
+
+# 签名
+keystore.jks
+*.keystore
+*.jks
+
+# 编辑器
+.idea/
+*.iml
+.vscode/
+.DS_Store
